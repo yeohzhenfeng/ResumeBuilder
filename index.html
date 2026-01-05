@@ -6,348 +6,120 @@
   <title>Resume Builder (Single File)</title>
   <style>
     :root{
-      --bg:#0b0f14;
-      --panel:#111826;
-      --card:#0f172a;
-      --paper:#ffffff;
-      --ink:#111827;
-      --muted:#6b7280;
-      --line:#e5e7eb;
-      --accent:#2563eb;
-      --accent2:#16a34a;
-      --danger:#ef4444;
-      --radius:14px;
-      --shadow: 0 10px 28px rgba(0,0,0,.28);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --bg:#0b0f14; --panel:#111826; --card:#0f172a; --paper:#ffffff;
+      --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --accent:#2563eb; --accent2:#16a34a; --danger:#ef4444;
+      --radius:14px; --shadow: 0 10px 28px rgba(0,0,0,.28);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
-      margin:0;
-      font-family:var(--sans);
+      margin:0; font-family:var(--sans); color:#e5e7eb;
       background: radial-gradient(1200px 800px at 20% 0%, rgba(37,99,235,.20), transparent 60%),
                   radial-gradient(900px 700px at 90% 20%, rgba(22,163,74,.18), transparent 55%),
                   var(--bg);
-      color:#e5e7eb;
     }
-    a{color:inherit}
-    .app{
-      max-width:1200px;
-      margin:0 auto;
-      padding:18px;
-      display:grid;
-      grid-template-columns: 420px 1fr;
-      gap:16px;
-      align-items:start;
-    }
-    @media (max-width: 1020px){
-      .app{grid-template-columns:1fr; }
-    }
-    .topbar{
-      max-width:1200px;
-      margin:0 auto;
-      padding:18px 18px 0 18px;
-      display:flex;
-      gap:12px;
-      align-items:center;
-      justify-content:space-between;
-    }
-    .brand{
-      display:flex; gap:12px; align-items:center;
-    }
-    .logo{
-      width:40px;height:40px;border-radius:12px;
-      background: linear-gradient(135deg, rgba(37,99,235,.9), rgba(22,163,74,.8));
-      box-shadow: var(--shadow);
-    }
-    .brand h1{
-      margin:0; font-size:16px; letter-spacing:.2px;
-    }
-    .brand p{
-      margin:2px 0 0 0; font-size:12px; color:#a1a1aa;
-    }
-    .actions{
-      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
-    }
+    .app{max-width:1200px;margin:0 auto;padding:18px;display:grid;grid-template-columns:420px 1fr;gap:16px;align-items:start}
+    @media (max-width:1020px){.app{grid-template-columns:1fr}}
+    .topbar{max-width:1200px;margin:0 auto;padding:18px 18px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg, rgba(37,99,235,.9), rgba(22,163,74,.8));box-shadow:var(--shadow)}
+    .brand h1{margin:0;font-size:16px}
+    .brand p{margin:2px 0 0;font-size:12px;color:#a1a1aa}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
     button{
-      appearance:none; border:1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.06);
-      color:#e5e7eb;
-      padding:10px 12px;
-      border-radius:12px;
-      cursor:pointer;
-      font-weight:600;
-      font-size:13px;
-      transition: transform .04s ease, background .2s ease, border-color .2s ease;
-      user-select:none;
+      appearance:none;border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);color:#e5e7eb;
+      padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:600;font-size:13px;
     }
-    button:hover{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18);}
-    button:active{ transform: translateY(1px); }
-    .btn-accent{
-      background: rgba(37,99,235,.20);
-      border-color: rgba(37,99,235,.45);
-    }
-    .btn-accent:hover{ background: rgba(37,99,235,.28);}
-    .btn-green{
-      background: rgba(22,163,74,.18);
-      border-color: rgba(22,163,74,.45);
-    }
-    .btn-danger{
-      background: rgba(239,68,68,.14);
-      border-color: rgba(239,68,68,.35);
-    }
+    button:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)}
+    .btn-accent{background:rgba(37,99,235,.20);border-color:rgba(37,99,235,.45)}
+    .btn-green{background:rgba(22,163,74,.18);border-color:rgba(22,163,74,.45)}
+    .btn-danger{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.35)}
 
     .panel{
-      background: rgba(17,24,38,.72);
-      border: 1px solid rgba(255,255,255,.10);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      background:rgba(17,24,38,.72);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
       overflow:hidden;
       backdrop-filter: blur(8px);
     }
     .panel header{
-      padding:14px 16px;
-      border-bottom:1px solid rgba(255,255,255,.10);
-      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex;align-items:center;justify-content:space-between;gap:8px
     }
-    .panel header .title{
-      font-weight:800; font-size:13px; letter-spacing:.4px;
-      text-transform:uppercase;
-      color:#dbeafe;
-    }
-    .panel header .hint{
-      font-size:12px; color:#a1a1aa;
-    }
-    .panel .content{ padding:14px 16px; }
+    .panel header .title{font-weight:800;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#dbeafe}
+    .panel header .hint{font-size:12px;color:#a1a1aa}
+    .panel .content{padding:14px 16px}
+
     .group{
-      padding:12px;
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:14px;
-      background: rgba(15,23,42,.62);
-      margin-bottom:12px;
+      padding:12px;border:1px solid rgba(255,255,255,.10);border-radius:14px;
+      background:rgba(15,23,42,.62);margin-bottom:12px
     }
-    .group h3{
-      margin:0 0 10px 0;
-      font-size:13px; color:#e0f2fe;
-      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    .group h3{margin:0 0 10px;font-size:13px;color:#e0f2fe;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .row.one{grid-template-columns:1fr}
+    label{font-size:12px;color:#cbd5e1;display:block;margin:0 0 6px 2px}
+    input, textarea{
+      width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);color:#e5e7eb;padding:10px 11px;font-size:13px;outline:none
     }
-    .row{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-      margin-bottom:10px;
-    }
-    .row.one{ grid-template-columns: 1fr; }
-    label{
-      font-size:12px;
-      color:#cbd5e1;
-      display:block;
-      margin:0 0 6px 2px;
-    }
-    input, textarea, select{
-      width:100%;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.22);
-      color:#e5e7eb;
-      padding:10px 11px;
-      font-size:13px;
-      outline:none;
-      transition:border-color .2s ease, background .2s ease;
-    }
-    textarea{ min-height:84px; resize:vertical; }
-    input:focus, textarea:focus, select:focus{
-      border-color: rgba(37,99,235,.7);
-      background: rgba(0,0,0,.28);
-    }
-    .mini{
-      font-size:12px; color:#a1a1aa; margin-top:6px;
-    }
-    .itembar{
-      display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;
-    }
-    .pill{
-      display:inline-flex; align-items:center; gap:6px;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.06);
-      font-size:12px;
-      color:#e5e7eb;
-    }
-    .pill b{font-family:var(--mono); font-size:12px; color:#93c5fd;}
-    .subbtn{
-      padding:8px 10px;
-      border-radius:10px;
-      font-size:12px;
-    }
-    .drag{
-      cursor:grab;
-    }
-    .drag:active{ cursor:grabbing; }
+    textarea{min-height:84px;resize:vertical}
+    input:focus, textarea:focus{border-color:rgba(37,99,235,.7);background:rgba(0,0,0,.28)}
+    .mini{font-size:12px;color:#a1a1aa;margin-top:6px}
+    .itembar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+    .subbtn{padding:8px 10px;border-radius:10px;font-size:12px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);font-size:12px}
+    .pill b{font-family:var(--mono);color:#93c5fd}
 
-    /* Paper Preview */
-    .previewWrap{
-      padding:14px;
-    }
+    .previewWrap{padding:14px}
     .paper{
-      width: 210mm;
-      max-width: 100%;
-      min-height: 297mm;
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      margin: 0 auto;
-      overflow:hidden;
-      border:1px solid rgba(0,0,0,.06);
+      width:210mm;max-width:100%;min-height:297mm;background:var(--paper);color:var(--ink);
+      border-radius:14px;box-shadow:var(--shadow);margin:0 auto;overflow:hidden;border:1px solid rgba(0,0,0,.06)
     }
-    .paperInner{
-      padding: 18mm 16mm;
-    }
-    .r-header{
-      display:flex;
-      justify-content:space-between;
-      gap:16px;
-      align-items:flex-start;
-      padding-bottom:12px;
-      border-bottom:1px solid var(--line);
-      margin-bottom:12px;
-    }
-    .name{
-      font-size:26px;
-      font-weight:900;
-      line-height:1.1;
-      margin:0;
-      letter-spacing:.2px;
-    }
-    .headline{
-      margin:6px 0 0 0;
-      color: var(--muted);
-      font-size:13px;
-      line-height:1.35;
-      max-width: 520px;
-    }
-    .contact{
-      text-align:right;
-      font-size:12px;
-      color: var(--muted);
-      line-height:1.5;
-      min-width: 220px;
-    }
-    .contact a{ color: var(--muted); text-decoration:none; border-bottom: 1px dotted rgba(107,114,128,.45);}
-    .contact a:hover{ color:#111827; border-bottom-color:#111827;}
-    .cols{
-      display:grid;
-      grid-template-columns: 1fr 260px;
-      gap:16px;
-      margin-top:12px;
-    }
-    .sec{
-      margin:0 0 12px 0;
-    }
-    .secTitle{
-      font-size:12px;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:#111827;
-      font-weight:900;
-      margin: 14px 0 8px 0;
-      padding-bottom:6px;
-      border-bottom:1px solid var(--line);
-    }
-    .bullets{
-      margin: 6px 0 0 0;
-      padding-left: 18px;
-      color:#111827;
-      font-size:12.5px;
-      line-height:1.45;
-    }
-    .bullets li{ margin: 4px 0; }
-    .entry{
-      margin-bottom:10px;
-    }
-    .entryTop{
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      align-items:baseline;
-    }
-    .entryTitle{
-      font-weight:800;
-      font-size:13px;
-      margin:0;
-    }
-    .entryMeta{
-      font-size:12px;
-      color: var(--muted);
-      white-space:nowrap;
-    }
-    .entrySub{
-      margin:2px 0 0 0;
-      font-size:12px;
-      color: var(--muted);
-    }
-    .skills{
-      display:flex; flex-wrap:wrap; gap:6px;
-      margin-top:8px;
-    }
-    .skillTag{
-      font-size:12px;
-      padding:5px 8px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      color:#111827;
-      background:#f9fafb;
-    }
-    .smallNote{
-      font-size:11.5px;
-      color: var(--muted);
-      line-height:1.45;
-      margin-top:6px;
-    }
+    .paperInner{padding:18mm 16mm}
+    .r-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+    .name{font-size:26px;font-weight:900;line-height:1.1;margin:0}
+    .headline{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.35;max-width:520px}
+    .contact{text-align:right;font-size:12px;color:var(--muted);line-height:1.5;min-width:220px}
+    .cols{display:grid;grid-template-columns:1fr 260px;gap:16px;margin-top:12px}
+    .secTitle{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#111827;font-weight:900;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+    .entry{margin-bottom:10px}
+    .entryTop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .entryTitle{font-weight:800;font-size:13px;margin:0}
+    .entryMeta{font-size:12px;color:var(--muted);white-space:nowrap}
+    .bullets{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.45}
+    .bullets li{margin:4px 0}
+    .skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .skillTag{font-size:12px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:#f9fafb}
+    .smallNote{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:6px}
 
-    /* Print */
     @media print{
-      body{ background:#fff; }
-      .topbar, .app .panel{ display:none !important; }
-      .app{ display:block; padding:0; margin:0; }
-      .previewWrap{ padding:0; }
-      .paper{ box-shadow:none; border:none; border-radius:0; width:auto; min-height:auto; }
-      .paperInner{ padding: 14mm 14mm; }
-      .cols{ grid-template-columns: 1fr 260px; }
-      a{ color: inherit !important; text-decoration:none !important; }
+      body{background:#fff}
+      .topbar, .app .panel:first-child{display:none !important}
+      .app{display:block;padding:0;margin:0}
+      .previewWrap{padding:0}
+      .paper{box-shadow:none;border:none;border-radius:0;width:auto;min-height:auto}
+      .paperInner{padding:14mm 14mm}
     }
 
-    /* Tiny toast */
     .toast{
-      position:fixed;
-      left:50%;
-      bottom:18px;
-      transform:translateX(-50%);
-      background: rgba(17,24,38,.92);
-      border:1px solid rgba(255,255,255,.14);
-      color:#e5e7eb;
-      padding:10px 12px;
-      border-radius:12px;
-      box-shadow: var(--shadow);
-      font-size:13px;
-      opacity:0;
-      pointer-events:none;
-      transition: opacity .2s ease, transform .2s ease;
+      position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+      background:rgba(17,24,38,.92);border:1px solid rgba(255,255,255,.14);
+      color:#e5e7eb;padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);
+      font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
     }
-    .toast.show{
-      opacity:1;
-      transform:translateX(-50%) translateY(-4px);
-    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
   </style>
 </head>
 <body>
 
   <div class="topbar">
     <div class="brand">
-      <div class="logo" aria-hidden="true"></div>
+      <div class="logo"></div>
       <div>
         <h1>Resume Builder</h1>
         <p>Fill left → live preview right → Print to PDF</p>
@@ -362,7 +134,6 @@
   </div>
 
   <div class="app">
-    <!-- Editor -->
     <section class="panel">
       <header>
         <div>
@@ -371,19 +142,12 @@
         </div>
         <div class="pill"><b>A4</b> preview</div>
       </header>
-
       <div class="content">
         <div class="group">
           <h3>Basic Info</h3>
           <div class="row">
-            <div>
-              <label>Name</label>
-              <input id="name" placeholder="e.g., Yeoh Zhen Feng" />
-            </div>
-            <div>
-              <label>Headline (Role / Title)</label>
-              <input id="role" placeholder="e.g., System Engineer (MES/WMS)" />
-            </div>
+            <div><label>Name</label><input id="name" placeholder="e.g., Yeoh Zhen Feng" /></div>
+            <div><label>Headline (Role / Title)</label><input id="role" placeholder="e.g., System Engineer (MES/WMS)" /></div>
           </div>
           <div class="row one">
             <div>
@@ -393,93 +157,58 @@
             </div>
           </div>
           <div class="row">
-            <div>
-              <label>Email</label>
-              <input id="email" placeholder="name@email.com" />
-            </div>
-            <div>
-              <label>Phone</label>
-              <input id="phone" placeholder="+60 ..." />
-            </div>
+            <div><label>Email</label><input id="email" placeholder="name@email.com" /></div>
+            <div><label>Phone</label><input id="phone" placeholder="+60 ..." /></div>
           </div>
           <div class="row">
-            <div>
-              <label>Location</label>
-              <input id="location" placeholder="Penang, Malaysia" />
-            </div>
-            <div>
-              <label>LinkedIn / Website</label>
-              <input id="website" placeholder="https://..." />
-            </div>
+            <div><label>Location</label><input id="location" placeholder="Penang, Malaysia" /></div>
+            <div><label>LinkedIn / Website</label><input id="website" placeholder="https://..." /></div>
           </div>
         </div>
 
         <div class="group">
           <h3>Skills (comma separated)</h3>
           <div class="row one">
-            <div>
-              <label>Skills</label>
-              <textarea id="skills" placeholder="WMS, MES, SQL Server, C#, Oracle, SCADA, Kepware, VLAN, FortiGate..."></textarea>
-            </div>
+            <div><label>Skills</label><textarea id="skills" placeholder="WMS, MES, SQL Server, C#, Oracle..."></textarea></div>
           </div>
         </div>
 
         <div class="group">
           <h3>Experience</h3>
-          <div class="row one">
-            <div class="itembar">
-              <button class="subbtn btn-green" id="addExp">+ Add Experience</button>
-            </div>
-          </div>
+          <div class="row one"><div class="itembar"><button class="subbtn btn-green" id="addExp">+ Add Experience</button></div></div>
           <div id="expList"></div>
-          <div class="mini">Drag the handle to reorder items. Use bullet lines for achievements.</div>
+          <div class="mini">Use bullet lines for achievements.</div>
         </div>
 
         <div class="group">
           <h3>Projects</h3>
-          <div class="row one">
-            <div class="itembar">
-              <button class="subbtn btn-green" id="addProj">+ Add Project</button>
-            </div>
-          </div>
+          <div class="row one"><div class="itembar"><button class="subbtn btn-green" id="addProj">+ Add Project</button></div></div>
           <div id="projList"></div>
         </div>
 
         <div class="group">
           <h3>Education</h3>
-          <div class="row one">
-            <div class="itembar">
-              <button class="subbtn btn-green" id="addEdu">+ Add Education</button>
-            </div>
-          </div>
+          <div class="row one"><div class="itembar"><button class="subbtn btn-green" id="addEdu">+ Add Education</button></div></div>
           <div id="eduList"></div>
         </div>
 
         <div class="group">
           <h3>Certificates / Languages (optional)</h3>
           <div class="row one">
-            <div>
-              <label>Items (one per line)</label>
-              <textarea id="extras" placeholder="e.g., ACCA (in progress)&#10;IELTS ...&#10;English / Chinese / Malay"></textarea>
-            </div>
+            <div><label>Items (one per line)</label><textarea id="extras" placeholder="English / Chinese / Malay"></textarea></div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- Preview -->
     <section class="panel">
       <header>
-        <div>
-          <div class="title">Preview</div>
-          <div class="hint">Print → Save as PDF</div>
-        </div>
+        <div><div class="title">Preview</div><div class="hint">Print → Save as PDF</div></div>
         <div class="pill">Live</div>
       </header>
 
       <div class="previewWrap">
-        <div class="paper" id="paper">
+        <div class="paper">
           <div class="paperInner">
             <div class="r-header">
               <div>
@@ -487,39 +216,36 @@
                 <div class="headline" id="pRole">Your headline / role</div>
                 <div class="headline" id="pSummary">Short professional summary will appear here.</div>
               </div>
-              <div class="contact" id="pContact">
-                <div><span id="pEmail">name@email.com</span></div>
-                <div><span id="pPhone">+60 ...</span></div>
-                <div><span id="pLocation">City, Country</span></div>
-                <div><span id="pWebsite">https://...</span></div>
+              <div class="contact">
+                <div id="pEmail">name@email.com</div>
+                <div id="pPhone">+60 ...</div>
+                <div id="pLocation">City, Country</div>
+                <div id="pWebsite">https://...</div>
               </div>
             </div>
 
             <div class="cols">
               <div>
-                <div class="sec" id="secExp">
+                <div id="secExp">
                   <div class="secTitle">Experience</div>
                   <div id="pExp"></div>
                 </div>
-
-                <div class="sec" id="secProj">
+                <div id="secProj">
                   <div class="secTitle">Projects</div>
                   <div id="pProj"></div>
                 </div>
-
-                <div class="sec" id="secEdu">
+                <div id="secEdu">
                   <div class="secTitle">Education</div>
                   <div id="pEdu"></div>
                 </div>
               </div>
 
               <aside>
-                <div class="sec" id="secSkills">
+                <div id="secSkills">
                   <div class="secTitle">Skills</div>
                   <div class="skills" id="pSkills"></div>
                 </div>
-
-                <div class="sec" id="secExtras">
+                <div id="secExtras">
                   <div class="secTitle">Additional</div>
                   <div class="smallNote" id="pExtras"></div>
                 </div>
@@ -536,8 +262,16 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ---------- Utilities ----------
+  window.addEventListener("DOMContentLoaded", () => {
     const $ = (id) => document.getElementById(id);
+    const must = (id) => {
+      const el = $(id);
+      if(!el){
+        alert("Page error: missing element #" + id + ". Please re-copy full HTML.");
+        throw new Error("Missing element #" + id);
+      }
+      return el;
+    };
     const toast = (msg) => {
       const t = $("toast");
       t.textContent = msg;
@@ -546,254 +280,115 @@
       toast._t = setTimeout(()=>t.classList.remove("show"), 1400);
     };
     const safe = (s) => (s ?? "").toString().trim();
-    const linesToBullets = (text) => safe(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const escapeHtml = (s) => safe(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+    const lines = (t) => safe(t).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 
-    // ---------- State ----------
+    // Ensure core elements exist
+    ["btnPrint","btnSave","btnLoad","btnReset","addExp","addProj","addEdu","expList","projList","eduList",
+     "name","role","summary","email","phone","location","website","skills","extras",
+     "pName","pRole","pSummary","pEmail","pPhone","pLocation","pWebsite","pExp","pProj","pEdu","pSkills","pExtras",
+     "fileInput"
+    ].forEach(must);
+
     const state = {
-      basics: {
-        name: "",
-        role: "",
-        summary: "",
-        email: "",
-        phone: "",
-        location: "",
-        website: ""
-      },
-      skills: "",
-      extras: "",
-      experience: [],
-      projects: [],
-      education: []
+      basics: { name:"", role:"", summary:"", email:"", phone:"", location:"", website:"" },
+      skills: "", extras: "",
+      experience: [], projects: [], education: []
     };
 
-    // ---------- DOM bind ----------
-    const bindBasics = () => {
-      const map = ["name","role","summary","email","phone","location","website","skills","extras"];
-      map.forEach((k)=>{
-        const el = $(k);
-        el.addEventListener("input", ()=>{
-          if(k in state.basics) state.basics[k] = el.value;
-          else state[k] = el.value;
-          render();
-        });
-      });
-    };
-
-    // ---------- Item templates ----------
-    const makeItemCard = (type, idx, item) => {
-      // type: exp/proj/edu
-      const wrap = document.createElement("div");
-      wrap.className = "group drag";
-      wrap.draggable = true;
-      wrap.dataset.type = type;
-      wrap.dataset.index = idx;
-
-      const title = document.createElement("h3");
-      title.innerHTML = `
-        <span>Item #${idx+1}</span>
-        <span class="itembar">
-          <button class="subbtn" data-act="up">▲</button>
-          <button class="subbtn" data-act="down">▼</button>
-          <button class="subbtn btn-danger" data-act="del">Delete</button>
-        </span>
-      `;
-      wrap.appendChild(title);
-
-      const fields = document.createElement("div");
-      fields.innerHTML = getFieldsHTML(type, item);
-      wrap.appendChild(fields);
-
-      wrap.addEventListener("input", (e)=>{
-        const target = e.target;
-        if(!(target && target.name)) return;
-        item[target.name] = target.value;
-        render();
-      });
-
-      wrap.addEventListener("click", (e)=>{
-        const b = e.target.closest("button");
-        if(!b) return;
-        const act = b.dataset.act;
-        e.preventDefault();
-        if(act === "del") removeItem(type, idx);
-        if(act === "up") moveItem(type, idx, -1);
-        if(act === "down") moveItem(type, idx, +1);
-      });
-
-      // drag reorder
-      wrap.addEventListener("dragstart", (e)=>{
-        e.dataTransfer.setData("text/plain", JSON.stringify({type, idx}));
-      });
-      wrap.addEventListener("dragover", (e)=>{ e.preventDefault(); });
-      wrap.addEventListener("drop", (e)=>{
-        e.preventDefault();
-        const src = JSON.parse(e.dataTransfer.getData("text/plain"));
-        if(!src || src.type !== type) return;
-        reorder(type, src.idx, idx);
-      });
-
-      return wrap;
-    };
-
-    const getFieldsHTML = (type, item) => {
-      if(type === "exp"){
-        return `
-          <div class="row">
-            <div>
-              <label>Company</label>
-              <input name="company" value="${escapeHtml(item.company||"")}" placeholder="e.g., Tashin Steel Sdn Bhd" />
-            </div>
-            <div>
-              <label>Title</label>
-              <input name="title" value="${escapeHtml(item.title||"")}" placeholder="e.g., System Engineer (MES)" />
-            </div>
-          </div>
-          <div class="row">
-            <div>
-              <label>Start</label>
-              <input name="start" value="${escapeHtml(item.start||"")}" placeholder="e.g., 2024-03" />
-            </div>
-            <div>
-              <label>End</label>
-              <input name="end" value="${escapeHtml(item.end||"")}" placeholder="e.g., Present" />
-            </div>
-          </div>
-          <div class="row one">
-            <div>
-              <label>Highlights (one bullet per line)</label>
-              <textarea name="highlights" placeholder="e.g., Led WMS rollout...&#10;Reduced downtime by ...">${escapeHtml(item.highlights||"")}</textarea>
-            </div>
-          </div>
-        `;
-      }
-      if(type === "proj"){
-        return `
-          <div class="row">
-            <div>
-              <label>Project</label>
-              <input name="name" value="${escapeHtml(item.name||"")}" placeholder="e.g., Material Gate Pass System (C# + MS SQL)" />
-            </div>
-            <div>
-              <label>Link (optional)</label>
-              <input name="link" value="${escapeHtml(item.link||"")}" placeholder="https://..." />
-            </div>
-          </div>
-          <div class="row one">
-            <div>
-              <label>Description (one bullet per line)</label>
-              <textarea name="desc" placeholder="Built web-based gate pass...&#10;Integrated approval workflow...">${escapeHtml(item.desc||"")}</textarea>
-            </div>
-          </div>
-        `;
-      }
-      // edu
-      return `
-        <div class="row">
-          <div>
-            <label>School</label>
-            <input name="school" value="${escapeHtml(item.school||"")}" placeholder="e.g., Wawasan Open University" />
-          </div>
-          <div>
-            <label>Degree / Program</label>
-            <input name="program" value="${escapeHtml(item.program||"")}" placeholder="e.g., Bachelor ... / ACCA" />
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Start</label>
-            <input name="start" value="${escapeHtml(item.start||"")}" placeholder="e.g., 2022" />
-          </div>
-          <div>
-            <label>End</label>
-            <input name="end" value="${escapeHtml(item.end||"")}" placeholder="e.g., 2026" />
-          </div>
-        </div>
-        <div class="row one">
-          <div>
-            <label>Notes (optional)</label>
-            <textarea name="notes" placeholder="e.g., Final Year Project: ...">${escapeHtml(item.notes||"")}</textarea>
-          </div>
-        </div>
-      `;
-    };
-
-    const escapeHtml = (s) => safe(s)
-      .replaceAll("&","&amp;")
-      .replaceAll("<","&lt;")
-      .replaceAll(">","&gt;")
-      .replaceAll('"',"&quot;")
-      .replaceAll("'","&#039;");
-
-    // ---------- CRUD ----------
-    const addItem = (type) => {
-      if(type==="exp") state.experience.push({company:"", title:"", start:"", end:"", highlights:""});
-      if(type==="proj") state.projects.push({name:"", link:"", desc:""});
-      if(type==="edu") state.education.push({school:"", program:"", start:"", end:"", notes:""});
-      renderEditor();
-      render();
-    };
-    const removeItem = (type, idx) => {
-      const arr = getArr(type);
-      arr.splice(idx,1);
-      renderEditor();
-      render();
-    };
-    const moveItem = (type, idx, dir) => {
-      const arr = getArr(type);
-      const n = idx + dir;
-      if(n<0 || n>=arr.length) return;
-      [arr[idx], arr[n]] = [arr[n], arr[idx]];
-      renderEditor();
-      render();
-    };
-    const reorder = (type, from, to) => {
-      const arr = getArr(type);
-      if(from===to) return;
-      const [it] = arr.splice(from,1);
-      arr.splice(to,0,it);
-      renderEditor();
-      render();
-    };
-    const getArr = (type) => type==="exp" ? state.experience : type==="proj" ? state.projects : state.education;
-
-    // ---------- Render Editor ----------
     const renderEditor = () => {
+      const makeCard = (type, idx, item) => {
+        const wrap = document.createElement("div");
+        wrap.className = "group";
+        wrap.innerHTML = `
+          <h3>
+            <span>Item #${idx+1}</span>
+            <span class="itembar">
+              <button class="subbtn btn-danger" data-act="del">Delete</button>
+            </span>
+          </h3>
+          ${type==="exp" ? `
+            <div class="row">
+              <div><label>Company</label><input name="company" value="${escapeHtml(item.company||"")}" /></div>
+              <div><label>Title</label><input name="title" value="${escapeHtml(item.title||"")}" /></div>
+            </div>
+            <div class="row">
+              <div><label>Start</label><input name="start" value="${escapeHtml(item.start||"")}" /></div>
+              <div><label>End</label><input name="end" value="${escapeHtml(item.end||"")}" /></div>
+            </div>
+            <div class="row one">
+              <div><label>Highlights (one bullet per line)</label><textarea name="highlights">${escapeHtml(item.highlights||"")}</textarea></div>
+            </div>
+          ` : type==="proj" ? `
+            <div class="row">
+              <div><label>Project</label><input name="name" value="${escapeHtml(item.name||"")}" /></div>
+              <div><label>Link</label><input name="link" value="${escapeHtml(item.link||"")}" /></div>
+            </div>
+            <div class="row one">
+              <div><label>Description (one bullet per line)</label><textarea name="desc">${escapeHtml(item.desc||"")}</textarea></div>
+            </div>
+          ` : `
+            <div class="row">
+              <div><label>School</label><input name="school" value="${escapeHtml(item.school||"")}" /></div>
+              <div><label>Program</label><input name="program" value="${escapeHtml(item.program||"")}" /></div>
+            </div>
+            <div class="row">
+              <div><label>Start</label><input name="start" value="${escapeHtml(item.start||"")}" /></div>
+              <div><label>End</label><input name="end" value="${escapeHtml(item.end||"")}" /></div>
+            </div>
+            <div class="row one">
+              <div><label>Notes</label><textarea name="notes">${escapeHtml(item.notes||"")}</textarea></div>
+            </div>
+          `}
+        `;
+
+        wrap.addEventListener("input", (e) => {
+          const t = e.target;
+          if(t && t.name){
+            item[t.name] = t.value;
+            render();
+          }
+        });
+        wrap.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if(!b) return;
+          if(b.dataset.act==="del"){
+            if(type==="exp") state.experience.splice(idx,1);
+            if(type==="proj") state.projects.splice(idx,1);
+            if(type==="edu") state.education.splice(idx,1);
+            renderEditor(); render();
+          }
+        });
+
+        return wrap;
+      };
+
       $("expList").innerHTML = "";
-      state.experience.forEach((it,i)=> $("expList").appendChild(makeItemCard("exp", i, it)));
+      state.experience.forEach((it,i)=> $("expList").appendChild(makeCard("exp", i, it)));
 
       $("projList").innerHTML = "";
-      state.projects.forEach((it,i)=> $("projList").appendChild(makeItemCard("proj", i, it)));
+      state.projects.forEach((it,i)=> $("projList").appendChild(makeCard("proj", i, it)));
 
       $("eduList").innerHTML = "";
-      state.education.forEach((it,i)=> $("eduList").appendChild(makeItemCard("edu", i, it)));
+      state.education.forEach((it,i)=> $("eduList").appendChild(makeCard("edu", i, it)));
     };
 
-    // ---------- Render Preview ----------
     const render = () => {
-      // header
       $("pName").textContent = safe(state.basics.name) || "Your Name";
       $("pRole").textContent = safe(state.basics.role) || "Your headline / role";
       $("pSummary").textContent = safe(state.basics.summary) || "Short professional summary will appear here.";
 
-      // contact (make links if possible)
       const email = safe(state.basics.email);
-      const phone = safe(state.basics.phone);
-      const loc = safe(state.basics.location);
+      $("pEmail").innerHTML = email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : "name@email.com";
+      $("pPhone").textContent = safe(state.basics.phone) || "+60 ...";
+      $("pLocation").textContent = safe(state.basics.location) || "City, Country";
       const web = safe(state.basics.website);
-
-      $("pEmail").innerHTML = email ? <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a> : "name@email.com";
-      $("pPhone").textContent = phone || "+60 ...";
-      $("pLocation").textContent = loc || "City, Country";
-      $("pWebsite").innerHTML = web ? <a href="${escapeHtml(web)}" target="_blank" rel="noopener">${escapeHtml(web)}</a> : "https://...";
+      $("pWebsite").innerHTML = web ? `<a href="${escapeHtml(web)}" target="_blank" rel="noopener">${escapeHtml(web)}</a>` : "https://...";
 
       // skills
-      const skills = safe(state.skills)
-        .split(",")
-        .map(s=>s.trim())
-        .filter(Boolean);
-
+      const skills = safe(state.skills).split(",").map(s=>s.trim()).filter(Boolean);
       $("pSkills").innerHTML = "";
-      skills.slice(0, 40).forEach(s=>{
+      skills.forEach(s=>{
         const span = document.createElement("span");
         span.className = "skillTag";
         span.textContent = s;
@@ -802,204 +397,140 @@
       $("secSkills").style.display = skills.length ? "" : "none";
 
       // extras
-      const extrasLines = linesToBullets(state.extras);
-      $("pExtras").innerHTML = extrasLines.length
-        ? extrasLines.map(x=>• ${escapeHtml(x)}).join("<br/>")
-        : "";
-      $("secExtras").style.display = extrasLines.length ? "" : "none";
+      const ex = lines(state.extras);
+      $("pExtras").innerHTML = ex.length ? ex.map(x=>`• ${escapeHtml(x)}`).join("<br/>") : "";
+      $("secExtras").style.display = ex.length ? "" : "none";
 
-      // experience
+      // exp
       $("pExp").innerHTML = "";
       state.experience.forEach(it=>{
         const div = document.createElement("div");
         div.className = "entry";
-        const topTitle = ${safe(it.title) || "Title"} — ${safe(it.company) || "Company"};
-        const meta = ${safe(it.start) || ""}${(it.start||it.end) ? " – " : ""}${safe(it.end) || ""}.trim() || "";
-        const sub = "";
-        const bullets = linesToBullets(it.highlights);
-
+        const top = `${safe(it.title)||"Title"} — ${safe(it.company)||"Company"}`;
+        const meta = `${safe(it.start)||""}${(it.start||it.end)?" – ":""}${safe(it.end)||""}`.trim();
+        const b = lines(it.highlights);
         div.innerHTML = `
           <div class="entryTop">
-            <p class="entryTitle">${escapeHtml(topTitle)}</p>
+            <p class="entryTitle">${escapeHtml(top)}</p>
             <div class="entryMeta">${escapeHtml(meta)}</div>
           </div>
-          ${sub ? <div class="entrySub">${escapeHtml(sub)}</div> : ""}
-          ${bullets.length ? <ul class="bullets">${bullets.map(b=><li>${escapeHtml(b)}</li>).join("")}</ul> : ""}
+          ${b.length ? `<ul class="bullets">${b.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
         `;
         $("pExp").appendChild(div);
       });
       $("secExp").style.display = state.experience.length ? "" : "none";
 
-      // projects
+      // proj
       $("pProj").innerHTML = "";
       state.projects.forEach(it=>{
         const div = document.createElement("div");
         div.className = "entry";
-        const name = safe(it.name) || "Project name";
+        const name = safe(it.name)||"Project name";
         const link = safe(it.link);
-        const meta = link ? "Link" : "";
-        const bullets = linesToBullets(it.desc);
-
+        const b = lines(it.desc);
         div.innerHTML = `
           <div class="entryTop">
-            <p class="entryTitle">${link ? <a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(name)}</a> : escapeHtml(name)}</p>
-            <div class="entryMeta">${escapeHtml(meta)}</div>
+            <p class="entryTitle">${link?`<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>`:escapeHtml(name)}</p>
+            <div class="entryMeta">${link?"Link":""}</div>
           </div>
-          ${bullets.length ? <ul class="bullets">${bullets.map(b=><li>${escapeHtml(b)}</li>).join("")}</ul> : ""}
+          ${b.length ? `<ul class="bullets">${b.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
         `;
         $("pProj").appendChild(div);
       });
       $("secProj").style.display = state.projects.length ? "" : "none";
 
-      // education
+      // edu
       $("pEdu").innerHTML = "";
       state.education.forEach(it=>{
         const div = document.createElement("div");
         div.className = "entry";
-        const title = ${safe(it.program) || "Program"} — ${safe(it.school) || "School"};
-        const meta = ${safe(it.start) || ""}${(it.start||it.end) ? " – " : ""}${safe(it.end) || ""}.trim() || "";
-        const notes = linesToBullets(it.notes);
-
+        const top = `${safe(it.program)||"Program"} — ${safe(it.school)||"School"}`;
+        const meta = `${safe(it.start)||""}${(it.start||it.end)?" – ":""}${safe(it.end)||""}`.trim();
+        const b = lines(it.notes);
         div.innerHTML = `
           <div class="entryTop">
-            <p class="entryTitle">${escapeHtml(title)}</p>
+            <p class="entryTitle">${escapeHtml(top)}</p>
             <div class="entryMeta">${escapeHtml(meta)}</div>
           </div>
-          ${notes.length ? <ul class="bullets">${notes.map(b=><li>${escapeHtml(b)}</li>).join("")}</ul> : ""}
+          ${b.length ? `<ul class="bullets">${b.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
         `;
         $("pEdu").appendChild(div);
       });
       $("secEdu").style.display = state.education.length ? "" : "none";
     };
 
-    // ---------- Save/Load ----------
+    const bindBasics = () => {
+      const ids = ["name","role","summary","email","phone","location","website","skills","extras"];
+      ids.forEach(id=>{
+        $(id).addEventListener("input", ()=>{
+          if(id in state.basics) state.basics[id] = $(id).value;
+          else state[id] = $(id).value;
+          render();
+        });
+      });
+    };
+
     const download = (filename, content, mime="application/json") => {
       const blob = new Blob([content], {type:mime});
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
+      a.href = url; a.download = filename;
       document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.click(); a.remove();
       URL.revokeObjectURL(url);
     };
 
-    const loadFromObject = (obj) => {
-      // minimal schema guard
-      if(!obj || typeof obj !== "object") return;
-      state.basics = Object.assign(state.basics, obj.basics || {});
-      state.skills = obj.skills ?? state.skills;
-      state.extras = obj.extras ?? state.extras;
-      state.experience = Array.isArray(obj.experience) ? obj.experience : state.experience;
-      state.projects = Array.isArray(obj.projects) ? obj.projects : state.projects;
-      state.education = Array.isArray(obj.education) ? obj.education : state.education;
-
-      // sync inputs
-      $("name").value = state.basics.name || "";
-      $("role").value = state.basics.role || "";
-      $("summary").value = state.basics.summary || "";
-      $("email").value = state.basics.email || "";
-      $("phone").value = state.basics.phone || "";
-      $("location").value = state.basics.location || "";
-      $("website").value = state.basics.website || "";
-      $("skills").value = state.skills || "";
-      $("extras").value = state.extras || "";
-
-      renderEditor();
-      render();
-    };
-
-    // ---------- Buttons ----------
-    $("btnPrint").addEventListener("click", ()=>{
-      window.print();
-    });
-
-    $("btnSave").addEventListener("click", ()=>{
-      const json = JSON.stringify(state, null, 2);
-      const fn = (safe(state.basics.name) ? safe(state.basics.name).replace(/\s+/g,"_") : "resume") + "_data.json";
-      download(fn, json);
+    // Buttons
+    $("btnPrint").addEventListener("click", () => window.print());
+    $("btnSave").addEventListener("click", () => {
+      download("resume_data.json", JSON.stringify(state,null,2));
       toast("Saved JSON");
     });
-
-    $("btnLoad").addEventListener("click", ()=>{
-      $("fileInput").click();
-    });
-
-    $("fileInput").addEventListener("change", async (e)=>{
-      const file = e.target.files && e.target.files[0];
-      if(!file) return;
+    $("btnLoad").addEventListener("click", () => $("fileInput").click());
+    $("fileInput").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
       try{
-        const text = await file.text();
-        const obj = JSON.parse(text);
-        loadFromObject(obj);
+        const obj = JSON.parse(await f.text());
+        Object.assign(state.basics, obj.basics||{});
+        state.skills = obj.skills || "";
+        state.extras = obj.extras || "";
+        state.experience = Array.isArray(obj.experience) ? obj.experience : [];
+        state.projects = Array.isArray(obj.projects) ? obj.projects : [];
+        state.education = Array.isArray(obj.education) ? obj.education : [];
+
+        // sync inputs
+        ["name","role","summary","email","phone","location","website"].forEach(k=> $(k).value = state.basics[k] || "");
+        $("skills").value = state.skills || "";
+        $("extras").value = state.extras || "";
+
+        renderEditor(); render();
         toast("Loaded JSON");
       }catch(err){
-        toast("Invalid JSON file");
+        alert("Invalid JSON file");
       }finally{
         e.target.value = "";
       }
     });
-
-    $("btnReset").addEventListener("click", ()=>{
+    $("btnReset").addEventListener("click", () => {
       if(!confirm("Reset all fields?")) return;
-      // reset state
-      state.basics = {name:"", role:"", summary:"", email:"", phone:"", location:"", website:""};
-      state.skills = "";
-      state.extras = "";
-      state.experience = [];
-      state.projects = [];
-      state.education = [];
-      loadFromObject(state);
+      state.basics = { name:"", role:"", summary:"", email:"", phone:"", location:"", website:"" };
+      state.skills=""; state.extras=""; state.experience=[]; state.projects=[]; state.education=[];
+      ["name","role","summary","email","phone","location","website","skills","extras"].forEach(id=> $(id).value = "");
+      renderEditor(); render();
       toast("Reset done");
     });
 
-    $("addExp").addEventListener("click", ()=> addItem("exp"));
-    $("addProj").addEventListener("click", ()=> addItem("proj"));
-    $("addEdu").addEventListener("click", ()=> addItem("edu"));
+    $("addExp").addEventListener("click", ()=>{ state.experience.push({company:"",title:"",start:"",end:"",highlights:""}); renderEditor(); render(); });
+    $("addProj").addEventListener("click", ()=>{ state.projects.push({name:"",link:"",desc:""}); renderEditor(); render(); });
+    $("addEdu").addEventListener("click", ()=>{ state.education.push({school:"",program:"",start:"",end:"",notes:""}); renderEditor(); render(); });
 
-    // ---------- Init with a starter template (so you see structure) ----------
-    const seed = {
-      basics: {
-        name: "Your Name",
-        role: "System Engineer (MES/WMS) / IT Operations",
-        summary: "8 years of IT experience across operations, networking, and manufacturing systems. Focused on MES/WMS implementation, system support, and continuous improvement in industrial environments.",
-        email: "name@email.com",
-        phone: "+60 ...",
-        location: "Penang, Malaysia",
-        website: "https://linkedin.com/in/yourprofile"
-      },
-      skills: "MES, WMS, SQL Server, C#, Oracle, SCADA, Kepware, PLC Integration, VLAN, FortiGate, Windows Server, IT Operations",
-      extras: "Languages: English / Chinese / Malay\nCertificates: (optional)",
-      experience: [
-        {
-          company: "Company Name",
-          title: "System Engineer (MES)",
-          start: "2024-01",
-          end: "Present",
-          highlights: "Supported MES daily operation and troubleshooting\nDelivered paperless manufacturing forms and reporting improvements\nCollaborated with production/quality teams to optimize workflows"
-        }
-      ],
-      projects: [
-        {
-          name: "Material Gate Pass System (C# MVC + MS SQL)",
-          link: "",
-          desc: "Built web-based gate pass workflow with approvals\nDesigned database schema and reporting dashboards\nImproved traceability for material movement"
-        }
-      ],
-      education: [
-        {
-          school: "Wawasan Open University",
-          program: "Bachelor (or Program Name)",
-          start: "2022",
-          end: "2026",
-          notes: "Final Year Project: Material Gate Pass System"
-        }
-      ]
-    };
-
+    // Init
     bindBasics();
-    loadFromObject(seed);
+    renderEditor();
+    render();
+    toast("Ready");
+  });
   </script>
 </body>
 </html>
